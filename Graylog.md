@@ -121,25 +121,47 @@ sudo apt install graylog-server -y
 
 ### Generate Password Secret
 
+Run the following command to generate a 96 character secret key:
+
 ```bash
 < /dev/urandom tr -dc A-Za-z0-9 | head -c96; echo
 ```
 
-### Edit Graylog Config
+**Copy and save this value**. You will need it for the configuration file.
 
-```bash
-sudo nano /etc/graylog/server/server.conf
-```
+---
 
 ### Generate Hashed Admin Password
+
+Choose an admin password (this will be the login password for Graylog) and generate its SHA-256 hash:
 
 ```bash
 echo -n "Enter Password: " && head -1 </dev/stdin | tr -d '\n' | sha256sum | cut -d" " -f1
 ```
 
-Paste both values into `/etc/graylog/server/server.conf`.
+**Copy and save the generated hash**. This will also be added to the configuration file.
 
 ---
+
+### Edit Graylog Configuration File
+
+Open the Graylog server config file:
+
+```bash
+sudo nano /etc/graylog/server/server.conf
+```
+
+Add the two values you saved into the following fields:
+
+```
+password_secret = <paste your generated secret here>
+root_password_sha2 = <paste your generated hashed password here>
+```
+
+Save the file and exit.
+
+---
+
 
 ## 7. Start Graylog
 
